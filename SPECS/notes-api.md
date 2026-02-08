@@ -26,9 +26,9 @@ Provide a simple backend API that allows users to create, view, and search notes
 
 ## Acceptance Criteria
 
-- [ ] A user can create a note using a POST request
-- [ ] A user can retrieve all notes
-- [ ] A user can retrieve a note by ID
-- [ ] A user can search notes by keyword
-- [ ] Invalid requests return 400-level errors
-- [ ] Automated tests cover all endpoints
+- [x] A user can create a note using a POST request
+- [x] A user can retrieve all notes
+- [x] A user can retrieve a note by ID
+- [x] A user can search notes by keyword
+- [x] Invalid requests return 400-level errors
+- [x] Automated tests cover all endpoints
