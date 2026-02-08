@@ -22,10 +22,17 @@ function createNotesStore() {
     });
   }
 
-  return {
-    createNote,
-    listNotes,
-  };
+  function getNoteById(id) {
+  return notes.find((n) => n.id === id) || null;
+}
+
+
+return {
+  createNote,
+  listNotes,
+  getNoteById,
+};
+
 }
 
 module.exports = { createNotesStore };

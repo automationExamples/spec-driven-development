@@ -30,7 +30,7 @@ function createApp() {
 
     return res.status(201).json(note);
   });
-  
+
   // List/search notes
 app.get("/notes", (req, res) => {
   const q = req.query?.q;
@@ -38,6 +38,22 @@ app.get("/notes", (req, res) => {
   return res.status(200).json(results);
 });
 
+// Get note by id
+app.get("/notes/:id", (req, res) => {
+  const rawId = req.params.id;
+  const id = Number(rawId);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: "id must be a positive integer" });
+  }
+
+  const note = store.getNoteById(id);
+  if (!note) {
+    return res.status(404).json({ error: "note not found" });
+  }
+
+  return res.status(200).json(note);
+});
 
   return app;
 }

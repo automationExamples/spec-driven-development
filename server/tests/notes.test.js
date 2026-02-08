@@ -95,3 +95,36 @@ describe("GET /notes", () => {
   });
 });
 
+describe("GET /notes/:id", () => {
+  it("returns a note by id", async () => {
+    const app = createApp();
+
+    await request(app).post("/notes").send({
+      title: "First",
+      content: "Hello world",
+    });
+
+    const res = await request(app).get("/notes/1");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ id: 1, title: "First", content: "Hello world" });
+  });
+
+  it("returns 404 if note does not exist", async () => {
+    const app = createApp();
+
+    const res = await request(app).get("/notes/999");
+
+    expect(res.status).toBe(404);
+    expect(res.body).toHaveProperty("error");
+  });
+
+  it("returns 400 if id is not a number", async () => {
+    const app = createApp();
+
+    const res = await request(app).get("/notes/abc");
+
+    expect(res.status).toBe(400);
+    expect(res.body).toHaveProperty("error");
+  });
+});
