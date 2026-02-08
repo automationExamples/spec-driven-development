@@ -49,3 +49,49 @@ describe("POST /notes", () => {
     expect(res.body).toHaveProperty("error");
   });
 });
+
+describe("GET /notes", () => {
+  it("returns all notes", async () => {
+    const app = createApp();
+
+    await request(app).post("/notes").send({
+      title: "First",
+      content: "Hello world",
+    });
+
+    await request(app).post("/notes").send({
+      title: "Second",
+      content: "Another note",
+    });
+
+    const res = await request(app).get("/notes");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual([
+      { id: 1, title: "First", content: "Hello world" },
+      { id: 2, title: "Second", content: "Another note" },
+    ]);
+  });
+
+  it("filters notes by keyword", async () => {
+    const app = createApp();
+
+    await request(app).post("/notes").send({
+      title: "Shopping",
+      content: "Buy milk",
+    });
+
+    await request(app).post("/notes").send({
+      title: "Work",
+      content: "Prepare report",
+    });
+
+    const res = await request(app).get("/notes?q=milk");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual([
+      { id: 1, title: "Shopping", content: "Buy milk" },
+    ]);
+  });
+});
+

@@ -30,6 +30,14 @@ function createApp() {
 
     return res.status(201).json(note);
   });
+  
+  // List/search notes
+app.get("/notes", (req, res) => {
+  const q = req.query?.q;
+  const results = store.listNotes({ q });
+  return res.status(200).json(results);
+});
+
 
   return app;
 }

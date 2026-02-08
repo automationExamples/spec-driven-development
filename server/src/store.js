@@ -8,8 +8,23 @@ function createNotesStore() {
     return note;
   }
 
+  function listNotes({ q } = {}) {
+    if (!q || typeof q !== "string" || q.trim() === "") {
+      return [...notes];
+    }
+
+    const needle = q.toLowerCase();
+    return notes.filter((n) => {
+      return (
+        n.title.toLowerCase().includes(needle) ||
+        n.content.toLowerCase().includes(needle)
+      );
+    });
+  }
+
   return {
     createNote,
+    listNotes,
   };
 }
 
