@@ -1,6 +1,6 @@
 # Candidate Assessment: Spec-Driven Development With Codegen Tools
 
-This assessment evaluates how you use modern code generation tools (for example `5.2-Codex`, `Claude`, `Copilot`, and similar) to design, build, and test a software application using a spec-driven development pattern. You may build a frontend, a backend, or both.
+This assessment evaluates how you use modern code generation tools to design, build, and test a software application using a spec-driven development pattern. You may build a frontend, a backend, or both.
 
 ## Goals
 - Build a working application with at least one meaningful feature.
@@ -41,3 +41,58 @@ Your solution should include at least one real workflow, for example:
 - When you are complete, put up a Pull Request against this repository with your changes.
 - A short summary of your approach and tools used in your PR submission
 - Any additional information or approach that helped you.
+
+---
+
+# Task Management API
+
+This is a simple REST API for managing tasks. You can create, read, update, and delete tasks. It's built with Python and Flask.
+
+## Setup
+
+Make sure you have Python installed, then run:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the App
+
+Start the server:
+
+```bash
+python app.py
+```
+
+The API runs on `http://localhost:5000`
+
+## API Endpoints
+
+- `GET /` - Check if API is running
+- `POST /api/tasks` - Create a new task
+- `GET /api/tasks` - Get all tasks
+- `GET /api/tasks/{id}` - Get one task
+- `PUT /api/tasks/{id}` - Update a task
+- `DELETE /api/tasks/{id}` - Delete a task
+
+## Example
+
+Create a task:
+```bash
+curl -X POST http://localhost:5000/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"title": "My task", "description": "Do something"}'
+```
+
+## Running Tests
+
+Run all tests:
+
+```bash
+pytest
+```
+
+## Notes
+
+- Tasks are stored in memory and will be lost when you restart the server
+- All responses are in JSON format
