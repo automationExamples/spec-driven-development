@@ -1,7 +1,13 @@
 # TODO
 
 ## Refactor Proposals
-- [ ] Refactor categorization logic for extensibility
+
+- [ ] Add user-defined custom categories
+- [ ] Implement machine learning-based categorization
+- [ ] Add support for transaction editing/updating
 
 ## New Feature Proposals
-- [ ] Implement Transaction Categorizer API endpoints
+
+- [ ] Add bulk transaction import/export
+- [ ] Add authentication and authorization
+- [ ] Add database persistence layer

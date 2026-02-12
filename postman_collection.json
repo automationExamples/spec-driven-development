@@ -9,9 +9,7 @@
       "name": "Create Transaction",
       "request": {
         "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
+        "header": [{"key": "Content-Type", "value": "application/json"}],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"description\": \"Starbucks coffee\",\n  \"amount\": 4.5,\n  \"date\": \"2023-12-01\"\n}"
@@ -48,9 +46,7 @@
           "host": ["localhost"],
           "port": "8000",
           "path": ["transactions"],
-          "query": [
-            { "key": "category", "value": "dining" }
-          ]
+          "query": [{"key": "category", "value": "dining"}]
         }
       }
     },

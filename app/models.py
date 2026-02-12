@@ -1,5 +1,6 @@
 """
-Pydantic models for Transaction Categorizer API
+Pydantic models for Transaction Categorizer API.
+Defines schemas and validation for transaction data.
 """
 from pydantic import BaseModel, Field, validator
 from typing import Optional
@@ -16,6 +17,9 @@ CATEGORY_CHOICES = [
 ]
 
 class TransactionCreate(BaseModel):
+    """
+    Schema for creating a new transaction.
+    """
     description: str = Field(..., min_length=1, max_length=500)
     amount: float = Field(..., gt=0)
     date: date
@@ -27,6 +31,9 @@ class TransactionCreate(BaseModel):
         return v
 
 class Transaction(TransactionCreate):
+    """
+    Schema for a transaction with ID, category, and timestamp.
+    """
     id: UUID = Field(default_factory=uuid4)
     category: str = Field(..., description="Transaction category")
     created_at: datetime = Field(default_factory=datetime.utcnow)

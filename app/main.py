@@ -24,6 +24,11 @@ def list_transactions(category: Optional[str] = Query(None, description="Filter 
         raise HTTPException(status_code=422, detail=f"Invalid category: {category}")
     return storage.list(category)
 
+
+@app.get("/transactions/summary")
+def get_summary():
+    return {"summary": storage.summary()}
+
 @app.get("/transactions/{transaction_id}", response_model=Transaction)
 def get_transaction(transaction_id: UUID):
     tx = storage.get(transaction_id)
@@ -37,7 +42,3 @@ def delete_transaction(transaction_id: UUID):
     if not deleted:
         raise HTTPException(status_code=404, detail="Transaction not found")
     return None
-
-@app.get("/transactions/summary")
-def get_summary():
-    return {"summary": storage.summary()}

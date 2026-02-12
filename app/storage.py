@@ -28,7 +28,11 @@ class TransactionStorage:
         return sorted(txs, key=lambda t: t.date, reverse=True)
 
     def summary(self) -> Dict[str, float]:
-        summary = {}
+        from app.models import CATEGORY_CHOICES
+        summary = {cat: 0.0 for cat in CATEGORY_CHOICES}
         for t in self._transactions.values():
-            summary[t.category] = summary.get(t.category, 0.0) + t.amount
+            if t.category in summary:
+                summary[t.category] += t.amount
+            else:
+                summary["other"] += t.amount
         return summary
