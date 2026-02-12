@@ -1,43 +1,41 @@
-# Candidate Assessment: Spec-Driven Development With Codegen Tools
+# Transaction Categorizer API
 
-This assessment evaluates how you use modern code generation tools (for example `5.2-Codex`, `Claude`, `Copilot`, and similar) to design, build, and test a software application using a spec-driven development pattern. You may build a frontend, a backend, or both.
+A FastAPI backend that automatically categorizes financial transactions using rule-based keyword matching.
 
-## Goals
-- Build a working application with at least one meaningful feature.
-- Create a testing framework to validate the application.
-- Demonstrate effective use of code generation tools to accelerate delivery.
-- Show clear, maintainable engineering practices.
+## Features
+- Create, list, filter, and delete transactions
+- Auto-categorization into 6 categories
+- In-memory storage (no database required)
+- 100% test coverage with pytest
 
-## Deliverables
-- Application source code in this repository.
-- A test suite and test harness that can be run locally.
-- Documentation that explains how to run the app and the tests.
+## Setup
+1. Clone the repo and switch to the project directory:
+	```sh
+	git clone <repo-url>
+	cd spec-driven-development
+	```
+2. Create a virtual environment (Python 3.9+):
+	```sh
+	python3 -m venv venv
+	source venv/bin/activate
+	```
+3. Install dependencies:
+	```sh
+	pip install -r requirements.txt
+	```
 
-## Scope Options
-Pick one:
-- Frontend-only application.
-- Backend-only application.
-- Full-stack application.
+## Running the App
+```sh
+uvicorn app.main:app --reload
+```
 
-Your solution should include at least one real workflow, for example:
-- Create and view a resource.
-- Search or filter data.
-- Persist data in memory or storage.
+## Running Tests
+```sh
+pytest --cov=app
+```
 
-## Rules
-- You must use a code generation tool (for example `5.2-Codex`, `Claude`, or similar). You can use multiple tools.
-- You must build the application and a testing framework for it.
-- The application and tests must run locally.
-- Do not include secrets or credentials in this repository.
-
-## Evaluation Criteria
-- Working product: Does the app do what it claims?
-- Test coverage: Do tests cover key workflows and edge cases?
-- Engineering quality: Clarity, structure, and maintainability.
-- Use of codegen: How effectively you used tools to accelerate work.
-- Documentation: Clear setup and run instructions.
-
-## What to Submit
+## API Reference
+See SPECS/api-spec.md for full API contract.
 - When you are complete, put up a Pull Request against this repository with your changes.
 - A short summary of your approach and tools used in your PR submission
 - Any additional information or approach that helped you.
