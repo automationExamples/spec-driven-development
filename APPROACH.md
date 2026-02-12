@@ -9,8 +9,8 @@
 
 ## AI Tools Used
 
-- GitHub Copilot (GPT-4.1): For code, tests, and documentation generation
-- VS Code Copilot Chat: For planning, refactoring, and spec enforcement
+- Claude Sonnet 4.5: For code, tests, and documentation generation
+- Claude Sonnet 4.5: For planning, refactoring, and spec enforcement
 
 ## Time Saved
 
