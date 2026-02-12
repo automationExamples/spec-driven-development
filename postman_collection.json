@@ -1,0 +1,97 @@
+{
+  "info": {
+    "_postman_id": "transaction-categorizer-api-collection",
+    "name": "Transaction Categorizer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Starbucks coffee\",\n  \"amount\": 4.5,\n  \"date\": \"2023-12-01\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/transactions",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["transactions"]
+        }
+      }
+    },
+    {
+      "name": "List Transactions",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/transactions",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["transactions"]
+        }
+      }
+    },
+    {
+      "name": "Filter Transactions by Category",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/transactions?category=dining",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["transactions"],
+          "query": [
+            { "key": "category", "value": "dining" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Transaction by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/transactions/{{transaction_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["transactions", "{{transaction_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Transaction",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:8000/transactions/{{transaction_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["transactions", "{{transaction_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Summary",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/transactions/summary",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["transactions", "summary"]
+        }
+      }
+    }
+  ]
+}
