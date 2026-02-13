@@ -2,6 +2,15 @@
 
 Backend-only REST API for managing QA test cases with deterministic filtering and sorting.
 
+## Overview
+This project was built using a spec-driven development approach. The feature contract is defined in `SPECS/TestCase-Manager-API.md` and the implementation strictly follows that specification.
+
+The application provides:
+- Create, retrieve, and list/search QA test cases
+- Deterministic filtering and sorting
+- Structured validation with consistent error envelopes
+- A fully runnable local pytest test harness
+
 ## Requirements
 - Python 3.11+
 
@@ -18,6 +27,19 @@ uvicorn app.main:app --reload
 ```
 
 ## Run Tests
+```bash
+pytest
+```
+
+## Test Coverage
+The test suite validates:
+- End-to-end create → get → list workflow
+- Filtering by status, priority, tag, and free-text query (`q`)
+- Deterministic default ordering (`createdAt desc`)
+- Validation failures (400 VALIDATION_ERROR)
+- Not-found behavior (404 NOT_FOUND)
+
+All tests run locally using:
 ```bash
 pytest
 ```
@@ -52,3 +74,31 @@ Health:
 ```bash
 curl http://127.0.0.1:8000/health
 ```
+
+## Project Structure
+```
+app/
+  main.py          # FastAPI application and routes
+  __init__.py
+
+tests/
+  test_api.py      # API-level tests
+  conftest.py      # Test configuration
+
+SPECS/
+  TestCase-Manager-API.md  # Feature specification
+```
+
+## Engineering Notes
+- In-memory persistence for deterministic behavior (no external dependencies)
+- Explicit schema validation using Pydantic models
+- Consistent structured error envelopes
+- No secrets or credentials included in this repository
+
+## Code Generation Usage
+Modern code generation tools were used to:
+- Scaffold the initial FastAPI structure
+- Generate test case scaffolding
+- Draft validation logic and API contracts
+
+All generated code was reviewed, executed locally, and validated with real pytest runs before submission.
