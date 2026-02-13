@@ -1,43 +1,157 @@
-# Candidate Assessment: Spec-Driven Development With Codegen Tools
+# Test Case Manager API
 
-This assessment evaluates how you use modern code generation tools (for example `5.2-Codex`, `Claude`, `Copilot`, and similar) to design, build, and test a software application using a spec-driven development pattern. You may build a frontend, a backend, or both.
+Backend-only REST API for managing QA test cases with deterministic filtering and sorting.
 
-## Goals
-- Build a working application with at least one meaningful feature.
-- Create a testing framework to validate the application.
-- Demonstrate effective use of code generation tools to accelerate delivery.
-- Show clear, maintainable engineering practices.
+## Overview
+This project was built using a spec-driven development approach. The feature contract is defined in `SPECS/TestCase-Manager-API.md` and the implementation strictly follows that specification.
 
-## Deliverables
-- Application source code in this repository.
-- A test suite and test harness that can be run locally.
-- Documentation that explains how to run the app and the tests.
+The application provides:
+- Create, retrieve, and list/search QA test cases
+- Deterministic filtering and sorting
+- Structured validation with consistent error envelopes
+- A fully runnable local pytest test harness
 
-## Scope Options
-Pick one:
-- Frontend-only application.
-- Backend-only application.
-- Full-stack application.
+## Requirements
+- Python 3.11+
 
-Your solution should include at least one real workflow, for example:
-- Create and view a resource.
-- Search or filter data.
-- Persist data in memory or storage.
+## Install
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-## Rules
-- You must use a code generation tool (for example `5.2-Codex`, `Claude`, or similar). You can use multiple tools.
-- You must build the application and a testing framework for it.
-- The application and tests must run locally.
-- Do not include secrets or credentials in this repository.
+---
 
-## Evaluation Criteria
-- Working product: Does the app do what it claims?
-- Test coverage: Do tests cover key workflows and edge cases?
-- Engineering quality: Clarity, structure, and maintainability.
-- Use of codegen: How effectively you used tools to accelerate work.
-- Documentation: Clear setup and run instructions.
+### Step 1: Open the Project
 
-## What to Submit
-- When you are complete, put up a Pull Request against this repository with your changes.
-- A short summary of your approach and tools used in your PR submission
-- Any additional information or approach that helped you.
+If you are new to this system:
+
+1. Open a terminal.
+2. Navigate into the project folder:
+
+```bash
+cd path/to/spec-driven-development
+```
+
+3. Activate the virtual environment:
+
+```bash
+source .venv/bin/activate
+```
+
+You should now see `(.venv)` at the beginning of your terminal prompt.
+
+---
+
+## Run Server (Terminal 1)
+
+Open a **separate terminal window** for the API server.
+
+In that new terminal:
+
+```bash
+cd path/to/spec-driven-development
+source .venv/bin/activate
+uvicorn app.main:app --reload
+```
+
+You should see output similar to:
+
+```
+Uvicorn running on http://127.0.0.1:8000
+```
+
+Leave this terminal running. The server must stay active while you make requests or run tests.
+
+---
+
+## Run Tests (Terminal 2)
+
+Open a **second terminal window** (separate from the server terminal).
+
+In this second terminal:
+
+```bash
+cd path/to/spec-driven-development
+source .venv/bin/activate
+pytest
+```
+
+All tests should pass. The tests validate the full API workflow (create → get → list).
+
+You can run tests while the server terminal is open, but the test suite does not require the server to be running manually.
+
+---
+
+## Test Coverage
+The test suite validates:
+- End-to-end create → get → list workflow
+- Filtering by status, priority, tag, and free-text query (`q`)
+- Deterministic default ordering (`createdAt desc`)
+- Validation failures (400 VALIDATION_ERROR)
+- Not-found behavior (404 NOT_FOUND)
+
+All tests run locally using:
+```bash
+pytest
+```
+
+## Example cURL
+Create:
+```bash
+curl -X POST http://127.0.0.1:8000/testcases \
+  -H "content-type: application/json" \
+  -d '{
+    "title": "Login happy path",
+    "description": "Valid credentials",
+    "steps": ["Go to login", "Enter credentials", "Click submit"],
+    "expectedResult": "User lands on dashboard",
+    "status": "ready",
+    "priority": "high",
+    "tags": ["auth", "smoke"]
+  }'
+```
+
+Get by ID:
+```bash
+curl "http://127.0.0.1:8000/testcases/{actual-id-from-create-response}"
+```
+
+List with filters:
+```bash
+curl "http://127.0.0.1:8000/testcases?status=ready&priority=high&tag=auth&q=login"
+```
+
+Health:
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+## Project Structure
+```
+app/
+  main.py          # FastAPI application and routes
+  __init__.py
+
+tests/
+  test_api.py      # API-level tests
+  conftest.py      # Test configuration
+
+SPECS/
+  TestCase-Manager-API.md  # Feature specification
+```
+
+## Engineering Notes
+- In-memory persistence for deterministic behavior (no external dependencies)
+- Explicit schema validation using Pydantic models
+- Consistent structured error envelopes
+- No secrets or credentials included in this repository
+
+## Code Generation Usage
+Modern code generation tools were used to:
+- Scaffold the initial FastAPI structure
+- Generate test case scaffolding
+- Draft validation logic and API contracts
+
+All generated code was reviewed, executed locally, and validated with real pytest runs before submission.
