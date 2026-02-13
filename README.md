@@ -21,15 +21,68 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Run Server
+---
+
+### Step 1: Open the Project
+
+If you are new to this system:
+
+1. Open a terminal.
+2. Navigate into the project folder:
+
 ```bash
+cd path/to/spec-driven-development
+```
+
+3. Activate the virtual environment:
+
+```bash
+source .venv/bin/activate
+```
+
+You should now see `(.venv)` at the beginning of your terminal prompt.
+
+---
+
+## Run Server (Terminal 1)
+
+Open a **separate terminal window** for the API server.
+
+In that new terminal:
+
+```bash
+cd path/to/spec-driven-development
+source .venv/bin/activate
 uvicorn app.main:app --reload
 ```
 
-## Run Tests
+You should see output similar to:
+
+```
+Uvicorn running on http://127.0.0.1:8000
+```
+
+Leave this terminal running. The server must stay active while you make requests or run tests.
+
+---
+
+## Run Tests (Terminal 2)
+
+Open a **second terminal window** (separate from the server terminal).
+
+In this second terminal:
+
 ```bash
+cd path/to/spec-driven-development
+source .venv/bin/activate
 pytest
 ```
+
+All tests should pass. The tests validate the full API workflow (create → get → list).
+
+You can run tests while the server terminal is open, but the test suite does not require the server to be running manually.
+
+---
 
 ## Test Coverage
 The test suite validates:
@@ -62,7 +115,7 @@ curl -X POST http://127.0.0.1:8000/testcases \
 
 Get by ID:
 ```bash
-curl http://127.0.0.1:8000/testcases/<id>
+curl "http://127.0.0.1:8000/testcases/{actual-id-from-create-response}"
 ```
 
 List with filters:

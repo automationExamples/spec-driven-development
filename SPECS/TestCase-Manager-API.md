@@ -1,81 +1,179 @@
 # Feature Spec: Test Case Manager API (Backend-only)
 
 ## Goal
-Provide a local, testable REST API to create, view, and search QA test cases with deterministic behavior and strong validation.
+Provide a local, testable REST API to create, retrieve, and search QA test cases with deterministic behavior, strict validation, and consistent error responses.
 
 ## Scope
-- In:
-  - REST API (Python, FastAPI) with in-memory persistence
-  - Create + retrieve + list/search workflow
-  - Validation + consistent error responses
-  - Local test harness (unit + API-level)
-- Out:
-  - Authentication/authorization
-  - External databases
-  - External AI model calls / API keys
-  - UI/frontend
+### In
+- REST API (Python, FastAPI) with **in-memory persistence**
+- Create → retrieve → list/search workflow
+- Validation with clear, stable API contracts
+- Local test harness (pytest) covering core behaviors
 
-## Requirements
+### Out
+- Authentication/authorization
+- External databases (SQLite/Postgres/etc.)
+- External AI model calls / API keys
+- UI/frontend
 
-### Data Model
+---
+
+## Data Model
+
 A `TestCase` has:
-- `id` (string, server-generated)
-- `title` (string, required, 3–120 chars)
-- `description` (string, optional, <= 2000 chars)
-- `steps` (string[], required, 1–20 items, each 1–500 chars)
-- `expectedResult` (string, required, 1–1000 chars)
+
+- `id` (string, server-generated; unique, may be UUID)
+- `title` (string, required, **3–120 chars**)
+- `description` (string, optional, **<= 2000 chars**)
+- `steps` (string[], required, **1–20 items**, each **1–500 chars**)
+- `expectedResult` (string, required, **1–1000 chars**)
 - `status` (enum: `draft | ready | deprecated`, default `draft`)
 - `priority` (enum: `low | medium | high`, default `medium`)
-- `tags` (string[], optional, 0–10 items, lowercase normalized)
-- `createdAt` (ISO string, server-generated)
-- `updatedAt` (ISO string, server-generated)
+- `tags` (string[], optional, **0–10 items**, **lowercase normalized**, trimmed, unique)
+- `createdAt` (ISO-8601 string, server-generated)
+- `updatedAt` (ISO-8601 string, server-generated)
 
-### API Endpoints
-- `GET /health`
-  - 200 `{ "ok": true }`
+### Normalization Rules
+- `tags` are normalized to lowercase and trimmed of surrounding whitespace.
+- Duplicate tags are removed (preserve first occurrence order).
+- `q` search input is trimmed; empty/whitespace-only `q` is treated as not provided.
 
-- `POST /testcases`
-  - Creates a test case
-  - Request body: fields except id/createdAt/updatedAt
-  - Response: 201 `TestCase`
-  - Errors:
-    - 400 validation error `{ "error": { "code": "VALIDATION_ERROR", "message": "...", "details": [...] } }`
+---
 
-- `GET /testcases/:id`
-  - Response: 200 `TestCase`
-  - Errors:
-    - 404 `{ "error": { "code": "NOT_FOUND", "message": "TestCase not found" } }`
+## API Contract
 
-- `GET /testcases`
-  - Supports filtering:
-    - `status` (optional)
-    - `priority` (optional)
-    - `tag` (optional, single tag match)
-    - `q` (optional: case-insensitive contains search on title + description)
-  - Sorting:
-    - default `createdAt` descending
-  - Response: 200 `{ "items": TestCase[], "count": number }`
+### Response Shapes
+All successful responses are JSON.
 
-### Persistence
-- In-memory store (data resets on server restart)
-- IDs must be unique; implementation may use UUID
+All non-2xx responses MUST return:
 
-### Determinism
-- Sorting and filtering results must be deterministic given the same stored data.
+```json
+{
+  "error": {
+    "code": "STRING_CODE",
+    "message": "Human-readable message",
+    "details": []
+  }
+}
+```
+
+Notes:
+- `details` is optional and is only included when relevant (e.g., validation failures).
+
+---
+
+## Endpoints
+
+### `GET /health`
+- **200**
+```json
+{ "ok": true }
+```
+
+---
+
+### `POST /testcases`
+Create a test case.
+
+#### Request Body
+Fields except `id`, `createdAt`, `updatedAt`.
+
+#### Success
+- **201** `TestCase`
+
+#### Errors
+- **400** `VALIDATION_ERROR`
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request body",
+    "details": [
+      { "field": "title", "message": "Must be between 3 and 120 characters" }
+    ]
+  }
+}
+```
+
+---
+
+### `GET /testcases/{id}`
+Retrieve a test case by ID.
+
+#### Success
+- **200** `TestCase`
+
+#### Errors
+- **404** `NOT_FOUND`
+```json
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "TestCase not found"
+  }
+}
+```
+
+---
+
+### `GET /testcases`
+List test cases with optional filtering and search.
+
+#### Query Parameters (all optional)
+- `status`: one of `draft | ready | deprecated`
+- `priority`: one of `low | medium | high`
+- `tag`: single tag; exact match against normalized tags
+- `q`: case-insensitive substring search over `title` OR `description`
+
+#### Sorting (Deterministic)
+- Default sort: `createdAt` **descending**
+- Tie-breaker (when `createdAt` is equal): `id` **ascending**
+- Filtering is applied before sorting.
+
+#### Response
+- **200**
+```json
+{ "items": [/* TestCase */], "count": 0 }
+```
+
+---
+
+## Persistence
+
+### In-Memory Store
+- Data resets on server restart.
+- Implementation may use an in-memory dictionary keyed by `id`.
+
+---
+
+## Determinism Requirements
+
+Given identical stored data and identical request inputs:
+- Filtering results MUST be identical.
+- Sorting MUST be stable and deterministic.
+- When multiple items share the same `createdAt`, order MUST be determined by `id` ascending.
+
+---
 
 ## Acceptance Criteria
-- [x] A local server runs and responds to `GET /health` with `{ ok: true }`.
-- [x] `POST /testcases` creates a test case and returns 201 with server-generated `id`, `createdAt`, `updatedAt`.
-- [x] Validation rejects missing/invalid `title`, empty `steps`, invalid enums, and oversized fields with a 400 `VALIDATION_ERROR`.
-- [x] `GET /testcases/:id` returns the created item; unknown IDs return 404 `NOT_FOUND`.
-- [x] `GET /testcases` returns a deterministic list sorted by `createdAt desc`.
-- [x] `GET /testcases` supports `status`, `priority`, `tag`, and `q` filters and combinations of filters.
-- [x] Test suite runs locally via a single command and covers:
+
+- [x] Local server responds to `GET /health` with `{ "ok": true }`.
+- [x] `POST /testcases` returns **201** with server-generated `id`, `createdAt`, `updatedAt`.
+- [x] Validation rejects:
+  - missing/invalid `title`
+  - empty `steps`
+  - invalid enums (`status`, `priority`)
+  - oversized fields (as specified above)
+  with a **400** `VALIDATION_ERROR` error shape.
+- [x] `GET /testcases/{id}` returns the created item; unknown IDs return **404** `NOT_FOUND`.
+- [x] `GET /testcases` returns a deterministic list sorted by `createdAt desc` with `id asc` tie-break.
+- [x] `GET /testcases` supports `status`, `priority`, `tag`, and `q` filters (individually and in combination).
+- [x] Test suite runs locally via a single command (`pytest`) and covers:
   - create → get → list workflow
   - filter/search behavior
   - 400 validation cases
   - 404 not found case
-- [x] Implementation uses Python + FastAPI with in-memory persistence only.
-- [x] Tests run with `pytest` as the single local command.
+  - determinism/tie-break sorting behavior
+- [x] Implementation uses Python + FastAPI with **in-memory persistence only**.
 - [x] README documents: install, run server, run tests, and example curl commands.
-- [x] No secrets/credentials are present in repo.
+- [x] No secrets/credentials are present in the repo.
