@@ -64,16 +64,18 @@ A `TestCase` has:
 - Sorting and filtering results must be deterministic given the same stored data.
 
 ## Acceptance Criteria
-- [ ] A local server runs and responds to `GET /health` with `{ ok: true }`.
-- [ ] `POST /testcases` creates a test case and returns 201 with server-generated `id`, `createdAt`, `updatedAt`.
-- [ ] Validation rejects missing/invalid `title`, empty `steps`, invalid enums, and oversized fields with a 400 `VALIDATION_ERROR`.
-- [ ] `GET /testcases/:id` returns the created item; unknown IDs return 404 `NOT_FOUND`.
-- [ ] `GET /testcases` returns a deterministic list sorted by `createdAt desc`.
-- [ ] `GET /testcases` supports `status`, `priority`, `tag`, and `q` filters and combinations of filters.
-- [ ] Test suite runs locally via a single command and covers:
+- [x] A local server runs and responds to `GET /health` with `{ ok: true }`.
+- [x] `POST /testcases` creates a test case and returns 201 with server-generated `id`, `createdAt`, `updatedAt`.
+- [x] Validation rejects missing/invalid `title`, empty `steps`, invalid enums, and oversized fields with a 400 `VALIDATION_ERROR`.
+- [x] `GET /testcases/:id` returns the created item; unknown IDs return 404 `NOT_FOUND`.
+- [x] `GET /testcases` returns a deterministic list sorted by `createdAt desc`.
+- [x] `GET /testcases` supports `status`, `priority`, `tag`, and `q` filters and combinations of filters.
+- [x] Test suite runs locally via a single command and covers:
   - create → get → list workflow
   - filter/search behavior
   - 400 validation cases
   - 404 not found case
-- [ ] README documents: install, run server, run tests, and example curl commands.
-- [ ] No secrets/credentials are present in repo.
+- [x] Implementation uses Python + FastAPI with in-memory persistence only.
+- [x] Tests run with `pytest` as the single local command.
+- [x] README documents: install, run server, run tests, and example curl commands.
+- [x] No secrets/credentials are present in repo.
