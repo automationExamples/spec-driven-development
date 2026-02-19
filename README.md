@@ -1,43 +1,34 @@
-# Candidate Assessment: Spec-Driven Development With Codegen Tools
+# Candidate Assessment – Tasks Board
 
-This assessment evaluates how you use modern code generation tools (for example `5.2-Codex`, `Claude`, `Copilot`, and similar) to design, build, and test a software application using a spec-driven development pattern. You may build a frontend, a backend, or both.
+A spec-driven frontend application built using Next.js App Router.
 
-## Goals
-- Build a working application with at least one meaningful feature.
-- Create a testing framework to validate the application.
-- Demonstrate effective use of code generation tools to accelerate delivery.
-- Show clear, maintainable engineering practices.
+This project demonstrates structured development using a spec-first workflow, clean architecture, workflow validation, and local persistence.
 
-## Deliverables
-- Application source code in this repository.
-- A test suite and test harness that can be run locally.
-- Documentation that explains how to run the app and the tests.
+---
 
-## Scope Options
-Pick one:
-- Frontend-only application.
-- Backend-only application.
-- Full-stack application.
+## 🚀 Features
 
-Your solution should include at least one real workflow, for example:
-- Create and view a resource.
-- Search or filter data.
-- Persist data in memory or storage.
+- Create tasks with title and optional notes
+- Toggle task status (Todo / Done)
+- Delete tasks
+- Search by title or notes
+- Filter by status (All / Todo / Done)
+- LocalStorage persistence (data survives refresh)
+- Smooth UI animations (Framer Motion)
+- Light & Dark mode support (system-based)
+- Full workflow test coverage (Vitest + Testing Library)
 
-## Rules
-- You must use a code generation tool (for example `5.2-Codex`, `Claude`, or similar). You can use multiple tools.
-- You must build the application and a testing framework for it.
-- The application and tests must run locally.
-- Do not include secrets or credentials in this repository.
+---
 
-## Evaluation Criteria
-- Working product: Does the app do what it claims?
-- Test coverage: Do tests cover key workflows and edge cases?
-- Engineering quality: Clarity, structure, and maintainability.
-- Use of codegen: How effectively you used tools to accelerate work.
-- Documentation: Clear setup and run instructions.
+## 🏗 Tech Stack
 
-## What to Submit
-- When you are complete, put up a Pull Request against this repository with your changes.
-- A short summary of your approach and tools used in your PR submission
-- Any additional information or approach that helped you.
+- Next.js (App Router)
+- React
+- Tailwind CSS
+- Framer Motion
+- Vitest + Testing Library
+- LocalStorage (browser persistence)
+
+---
+
+## 📁 Project Structure
