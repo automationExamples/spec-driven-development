@@ -1,0 +1,27 @@
+{
+  "name": "spec-driven-development",
+  "version": "1.0.0",
+  "description": "This assessment evaluates how you use modern code generation tools (for example `5.2-Codex`, `Claude`, `Copilot`, and similar) to design, build, and test a software application using a spec-driven development pattern. You may build a frontend, a backend, or both.",
+  "main": "index.js",
+  "scripts": {
+    "clean": "if exist cucumber-report rmdir /s /q cucumber-report & if exist playwright-report rmdir /s /q playwright-report & if exist test-results rmdir /s /q test-results",
+    "test": "playwright test",
+    "test:report": "playwright show-report",
+    "test:cucumber": "playwright test && node generate-cucumber-report.js",
+    "cucumber:report": "node generate-cucumber-report.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/automationExamples/spec-driven-development.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/automationExamples/spec-driven-development/issues"
+  },
+  "homepage": "https://github.com/automationExamples/spec-driven-development#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}
