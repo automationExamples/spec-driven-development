@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 // ─── Fake Product API ────────────────────────────────────────────────────────
 const PRODUCTS_DB = [

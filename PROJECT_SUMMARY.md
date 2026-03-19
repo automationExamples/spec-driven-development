@@ -304,7 +304,7 @@ Opens at `http://localhost:5173`
 
 1. Add more products to PRODUCTS_DB
 2. Create new test cases in runAllTests()
-6. Add new features with specs in Shirisha_eCommerce_SPECS/
+3. Add new features with specs in Shirisha_eCommerce_SPECS/
 4. Implement checkout flow
 5. Connect to real backend API
 
