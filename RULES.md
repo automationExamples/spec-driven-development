@@ -3,7 +3,7 @@
 ## Spec-First Workflow
 - Every feature must be documented before implementation.
 - Either:
-  - Create a new feature spec in `SPECS/`, or
+  - Create a new feature spec in `Shirisha_eCommerce_SPECS/`, or
   - Extend the Acceptance Criteria in an existing spec.
 - No code changes without a matching spec update.
 
