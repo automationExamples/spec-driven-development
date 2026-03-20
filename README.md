@@ -1,43 +1,73 @@
-# Candidate Assessment: Spec-Driven Development With Codegen Tools
+# Fraud Alert Validation Service
 
-This assessment evaluates how you use modern code generation tools (for example `5.2-Codex`, `Claude`, `Copilot`, and similar) to design, build, and test a software application using a spec-driven development pattern. You may build a frontend, a backend, or both.
+This project is essentially a REST API for storing fraud alerts, enforcing lifecycle transitions, and properly handling customer data to comply with Ally's PII sensitivity principles. 
 
-## Goals
-- Build a working application with at least one meaningful feature.
-- Create a testing framework to validate the application.
-- Demonstrate effective use of code generation tools to accelerate delivery.
-- Show clear, maintainable engineering practices.
+I put everything in fraud-alert-service to keep the project separated from given spec-driven-dev environment. 
 
-## Deliverables
-- Application source code in this repository.
-- A test suite and test harness that can be run locally.
-- Documentation that explains how to run the app and the tests.
+To test this, just follow the steps below and test out the interactive docs at `http://localhost:8000/docs`.
 
-## Scope Options
-Pick one:
-- Frontend-only application.
-- Backend-only application.
-- Full-stack application.
+## Tech Stack
 
-Your solution should include at least one real workflow, for example:
-- Create and view a resource.
-- Search or filter data.
-- Persist data in memory or storage.
+- **FastAPI** — REST framework with automatic OpenAPI/Swagger docs
+- **Pydantic v2** — request validation and response serialization
+- **SQLite** — lightweight persistent storage via Python's built-in `sqlite3`
+- **pytest** + **httpx** — integration tests using `TestClient` with per-test isolated databases
 
-## Rules
-- You must use a code generation tool (for example `5.2-Codex`, `Claude`, or similar). You can use multiple tools.
-- You must build the application and a testing framework for it.
-- The application and tests must run locally.
-- Do not include secrets or credentials in this repository.
+## Setup
 
-## Evaluation Criteria
-- Working product: Does the app do what it claims?
-- Test coverage: Do tests cover key workflows and edge cases?
-- Engineering quality: Clarity, structure, and maintainability.
-- Use of codegen: How effectively you used tools to accelerate work.
-- Documentation: Clear setup and run instructions.
+```bash
+cd fraud-alert-service
+pip install -r requirements.txt
+```
 
-## What to Submit
-- When you are complete, put up a Pull Request against this repository with your changes.
-- A short summary of your approach and tools used in your PR submission
-- Any additional information or approach that helped you.
+## Run
+
+```bash
+uvicorn src.main:app --reload
+```
+
+The API will be available at `http://localhost:8000`. Interactive docs at `http://localhost:8000/docs`.
+
+## Test
+
+```bash
+python -m pytest tests/ -v
+```
+
+## API Overview
+
+- POST | `/transactions` | Create a transaction
+- GET | `/transactions/{id}` | Get a transaction by ID
+- POST | `/alerts` | Create an alert for a transaction
+- GET | `/alerts` | List and filter alerts
+- GET | `/alerts/summary` | Aggregated stats by status, risk level, and resolution time
+- GET | `/alerts/{id}` | Get a single alert
+- PATCH | `/alerts/{id}/assign` | Assign an analyst to an alert
+- PATCH | `/alerts/{id}/status` | Transition alert status
+
+## PII Masking
+
+`card_id` and `account_id` are masked by default in all responses (e.g. `****1234`). Append `?show_pii=true` to any endpoint to reveal full values.
+
+## Test Coverage
+
+142 tests across 6 test files, each corresponding to a spec:
+
+- `test_transactions.py` | 23 | Transaction creation, validation, field storage
+- `test_alerts.py` | 30 | Alert creation, risk level derivation, boundary values
+- `test_state_machine.py` | 33 | Status transitions, analyst assignment, audit trail
+- `test_pii_masking.py` | 22 | Masking behavior, `show_pii` parameter, edge cases
+- `test_filtering.py` | 21 | Filter parameters, combined filters, sort order
+- `test_summary_stats.py` | 13 | Counts by status/risk level, resolution time calculation
+
+Each test uses an isolated SQLite database via `tmp_path`, so tests are fully independent and leave no state behind.
+
+## Spec Driven Dev
+
+I have experience with spec driven development, so I essentially just used my standard workflow where I broke down my project into specs and wrote these out myself, used Claude to review these and enhance them if necessary (it's good at finding edge cases and such that I may have missed), then I added actionable TODO tasks before implementation. 
+
+## Code Generation Tools Used
+
+I used Claude as my primary code generation tool. 
+
+
