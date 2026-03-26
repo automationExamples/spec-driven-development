@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ally Bank - Base Accounts</title>
+</head>
+<body>
+    <h1>Ally Bank Accounts</h1>
+    
+    <h3>Open New Account</h3>
+    <form id="newAccountForm">
+        <input type="text" id="accName" placeholder="Customer Name" required>
+        <select id="accType">
+            <option value="Savings">Savings</option>
+            <option value="Checking">Checking</option>
+        </select>
+        <input type="number" id="accDeposit" placeholder="Initial Deposit" required>
+        <button type="submit">Create Account</button>
+    </form>
+
+    <h3>All Accounts</h3>
+    <div id="accountsList"></div>
+
+    <hr>
+    <h3>Perform Transaction</h3>
+    <form id="transactionForm">
+        <input type="text" id="transAccId" placeholder="Account ID (e.g., acc-168...)" required>
+        <select id="transType">
+            <option value="Deposit">Deposit</option>
+            <option value="Withdrawal">Withdrawal</option>
+        </select>
+        <input type="number" id="transAmount" placeholder="Amount" step="0.01" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <hr>
+    <h3>Manage Savings Buckets (Savings Accounts Only)</h3>
+    <form id="bucketForm">
+        <input type="text" id="bucketAccId" placeholder="Account ID" required>
+        <input type="text" id="bucketName" placeholder="Bucket Name (e.g., Vacation)" required>
+        <input type="number" id="bucketTarget" placeholder="Target Goal ($)" required>
+        <button type="submit">Add Bucket</button>
+    </form>
+    
+    <br>
+    
+    <form id="distributeForm">
+        <input type="text" id="distAccId" placeholder="Account ID" required>
+        <button type="submit">Auto-Distribute Funds</button>
+    </form>
+
+    <script src="app.js"></script>
+</body>
+</html>
